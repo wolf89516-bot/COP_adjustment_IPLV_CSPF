@@ -5,57 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>冰水主機 / 冷風空調 效率計算工具</title>
 <style>
-:root {
-  --primary: #1F4E79;
-  --primary-light: #2E75B6;
-  --bg: #f5f7fa;
-  --card: #ffffff;
-  --border: #e1e5eb;
-  --text: #333;
-  --muted: #666;
-}
+:root { --primary: #1F4E79; --primary-light: #2E75B6; --bg: #f5f7fa; --card: #fff; --border: #e1e5eb; --text: #333; --muted: #666; }
 * { box-sizing: border-box; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  margin: 0;
-  padding: 20px;
-  line-height: 1.5;
-}
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
 .container { max-width: 1100px; margin: 0 auto; }
 h1 { color: var(--primary); font-size: 1.5rem; margin-bottom: 5px; }
 .subtitle { color: var(--muted); margin-bottom: 20px; }
 .tabs { display: flex; gap: 5px; margin-bottom: 20px; flex-wrap: wrap; }
-.tab {
-  padding: 10px 20px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 6px 6px 0 0;
-  cursor: pointer;
-  font-weight: 500;
-}
+.tab { padding: 10px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 6px 6px 0 0; cursor: pointer; font-weight: 500; }
 .tab.active { background: var(--primary); color: white; border-color: var(--primary); }
 .panel { display: none; background: var(--card); border-radius: 0 8px 8px 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 .panel.active { display: block; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
 .form-group { display: flex; flex-direction: column; }
 .form-group label { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
-.form-group input, .form-group select {
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-size: 1rem;
-}
+.form-group input, .form-group select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem; }
 .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary-light); }
 .section-title { font-weight: 600; color: var(--primary); margin: 20px 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--primary-light); }
-.result-box {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-  color: white;
-  padding: 20px;
-  border-radius: 8px;
-  margin-top: 20px;
-}
+.result-box { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; padding: 20px; border-radius: 8px; margin-top: 20px; }
 .result-box h3 { margin: 0 0 15px; font-size: 1.1rem; }
 .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; }
 .result-item { text-align: center; }
@@ -66,6 +33,7 @@ th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--bo
 th { background: #f8f9fa; text-align: center; font-weight: 600; }
 td:first-child, th:first-child { text-align: left; }
 .notes { background: #fff8e6; border-left: 4px solid #ffc107; padding: 12px 15px; margin-top: 20px; font-size: 0.85rem; color: #666; }
+.loading { opacity: 0.6; }
 </style>
 </head>
 <body>
@@ -81,67 +49,56 @@ td:first-child, th:first-child { text-align: left; }
 
   <div id="air" class="panel active">
     <div class="form-grid">
-      <div class="form-group"><label>模式</label>
-        <select id="air-mode"><option value="curve">曲線推估</option><option value="measured">實測四點</option></select></div>
-      <div class="form-group"><label>機組類型</label>
-        <select id="air-unit"><option value="fixed">單段定頻</option><option value="unloading">可調卸載</option></select></div>
-      <div class="form-group"><label>卸載修正</label>
-        <select id="air-unload"><option value="AHRI">AHRI</option><option value="off">關</option></select></div>
-      <div class="form-group"><label>Path</label>
-        <select id="air-path"><option value="A">Path A</option><option value="B">Path B</option></select></div>
-      <div class="form-group"><label>RT 級距</label>
-        <select id="air-tier"><option value="<150 tons"><150 tons</option><option value="≥150 tons">≥150 tons</option></select></div>
+      <div class="form-group"><label>模式</label><select id="air-mode"><option value="curve">曲線推估</option><option value="measured">實測四點</option></select></div>
+      <div class="form-group"><label>機組類型</label><select id="air-unit"><option value="fixed">單段定頻</option><option value="unloading">可調卸載</option></select></div>
+      <div class="form-group"><label>卸載修正</label><select id="air-unload"><option value="AHRI">AHRI</option><option value="off">關</option></select></div>
+      <div class="form-group"><label>Path</label><select id="air-path"><option value="A">Path A</option><option value="B">Path B</option></select></div>
+      <div class="form-group"><label>RT 級距</label><select id="air-tier"><option value="<150 tons"><150 tons</option><option value="≥150 tons">≥150 tons</option></select></div>
       <div class="form-group"><label>最低卸載比</label><input type="number" id="air-plrmin" value="0.25" step="0.05"></div>
       <div class="form-group"><label>滿載 COP</label><input type="number" id="air-cop" value="2.8" step="0.1"></div>
       <div class="form-group"><label>冰水出水溫 (°F)</label><input type="number" id="air-tchw" value="44"></div>
       <div class="form-group"><label>循環 C_Dc</label><input type="number" id="air-cdc" value="0.2" step="0.05"></div>
     </div>
-    <div id="air-measured" style="display:none;">
-      <div class="section-title">實測四點 COP</div>
-      <div class="form-grid">
-        <div class="form-group"><label>100%</label><input type="number" id="air-m100" step="0.01"></div>
-        <div class="form-group"><label>75%</label><input type="number" id="air-m75" step="0.01"></div>
-        <div class="form-group"><label>50%</label><input type="number" id="air-m50" step="0.01"></div>
-        <div class="form-group"><label>25%</label><input type="number" id="air-m25" step="0.01"></div>
-      </div>
-    </div>
+    <div id="air-measured" style="display:none;"><div class="section-title">實測四點 COP</div><div class="form-grid">
+      <div class="form-group"><label>100%</label><input type="number" id="air-m100" step="0.01"></div>
+      <div class="form-group"><label>75%</label><input type="number" id="air-m75" step="0.01"></div>
+      <div class="form-group"><label>50%</label><input type="number" id="air-m50" step="0.01"></div>
+      <div class="form-group"><label>25%</label><input type="number" id="air-m25" step="0.01"></div>
+    </div></div>
     <div id="air-result"></div>
   </div>
 
   <div id="water" class="panel">
     <div class="form-grid">
-      <div class="form-group"><label>模式</label>
-        <select id="water-mode"><option value="curve">曲線推估</option><option value="measured">實測四點</option></select></div>
-      <div class="form-group"><label>壓縮機型式</label>
-        <select id="water-type"><option value="水冷容積式">水冷容積式</option><option value="水冷離心">水冷離心</option></select></div>
-      <div class="form-group"><label>機組類型</label>
-        <select id="water-unit"><option value="fixed">單段定頻</option><option value="unloading">可調卸載</option></select></div>
-      <div class="form-group"><label>卸載修正</label>
-        <select id="water-unload"><option value="AHRI">AHRI</option><option value="off">關</option></select></div>
-      <div class="form-group"><label>Path</label>
-        <select id="water-path"><option value="A">Path A</option><option value="B">Path B</option></select></div>
-      <div class="form-group"><label>RT 級距</label><select id="water-tier"></select></div>
+      <div class="form-group"><label>模式</label><select id="water-mode"><option value="curve">曲線推估</option><option value="measured">實測四點</option></select></div>
+      <div class="form-group"><label>壓縮機型式</label><select id="water-type"><option value="水冷容積式">水冷容積式</option><option value="水冷離心">水冷離心</option></select></div>
+      <div class="form-group"><label>機組類型</label><select id="water-unit"><option value="fixed">單段定頻</option><option value="unloading">可調卸載</option></select></div>
+      <div class="form-group"><label>卸載修正</label><select id="water-unload"><option value="AHRI">AHRI</option><option value="off">關</option></select></div>
+      <div class="form-group"><label>Path</label><select id="water-path"><option value="A">Path A</option><option value="B">Path B</option></select></div>
+      <div class="form-group"><label>RT 級距</label><select id="water-tier">
+        <option value="<75 tons"><75 tons</option>
+        <option value="≥75,<150 tons">≥75,<150 tons</option>
+        <option value="≥150,<300 tons">≥150,<300 tons</option>
+        <option value="≥300,<600 tons">≥300,<600 tons</option>
+        <option value="≥600 tons">≥600 tons</option>
+      </select></div>
       <div class="form-group"><label>最低卸載比</label><input type="number" id="water-plrmin" value="0.25" step="0.05"></div>
       <div class="form-group"><label>滿載 COP</label><input type="number" id="water-cop" value="2.6" step="0.1"></div>
       <div class="form-group"><label>冰水出水溫 (°F)</label><input type="number" id="water-tchw" value="44"></div>
       <div class="form-group"><label>循環 C_Dc</label><input type="number" id="water-cdc" value="0.2" step="0.05"></div>
     </div>
-    <div id="water-measured" style="display:none;">
-      <div class="section-title">實測四點 COP</div>
-      <div class="form-grid">
-        <div class="form-group"><label>100%</label><input type="number" id="water-m100" step="0.01"></div>
-        <div class="form-group"><label>75%</label><input type="number" id="water-m75" step="0.01"></div>
-        <div class="form-group"><label>50%</label><input type="number" id="water-m50" step="0.01"></div>
-        <div class="form-group"><label>25%</label><input type="number" id="water-m25" step="0.01"></div>
-      </div>
-    </div>
+    <div id="water-measured" style="display:none;"><div class="section-title">實測四點 COP</div><div class="form-grid">
+      <div class="form-group"><label>100%</label><input type="number" id="water-m100" step="0.01"></div>
+      <div class="form-group"><label>75%</label><input type="number" id="water-m75" step="0.01"></div>
+      <div class="form-group"><label>50%</label><input type="number" id="water-m50" step="0.01"></div>
+      <div class="form-group"><label>25%</label><input type="number" id="water-m25" step="0.01"></div>
+    </div></div>
     <div id="water-result"></div>
   </div>
 
   <div id="cspf" class="panel">
     <div class="form-grid">
-      <div class="form-group"><label>機型</label>
-        <select id="cspf-type"><option value="fixed">定頻</option><option value="variable">變頻</option></select></div>
+      <div class="form-group"><label>機型</label><select id="cspf-type"><option value="fixed">定頻</option><option value="variable">變頻</option></select></div>
       <div class="form-group"><label>退化係數 C_D</label><input type="number" id="cspf-cd" value="0.25" step="0.05"></div>
       <div class="form-group"><label>滿載能力 (W)</label><input type="number" id="cspf-cap" value="50000"></div>
       <div class="form-group"><label>滿載耗電 (W)</label><input type="number" id="cspf-power" value="12500"></div>
@@ -151,11 +108,13 @@ td:first-child, th:first-child { text-align: left; }
     <div id="cspf-result"></div>
   </div>
 
-  <div class="notes"><strong>說明：</strong>依據 ASHRAE 90.1-2022 PRM、AHRI 550/590、AHRI 340/360、CNS 15712-1。曲線推估使用 Appendix J 預設係數。</div>
+  <div class="notes"><strong>說明：</strong>依據 ASHRAE 90.1-2022 PRM、AHRI 550/590、AHRI 340/360、CNS 15712-1。</div>
 </div>
 
 <script>
-const COEFFS = [{"key": "氣冷|A|<150 tons", "type": "氣冷", "path": "A", "tier": "<150 tons", "eir_ft": [1.777758, -0.038258, 0.000431, -0.005368, 0.000118, -0.000115], "eir_fplr": [0.087789, 0.185696, 1.561411, -0.832304], "cap_ft": [-1.347697, 0.070674, -0.000566, 0.016793, -0.000104, -7.6e-05]}, {"key": "氣冷|A|≥150 tons", "type": "氣冷", "path": "A", "tier": "≥150 tons", "eir_ft": [1.872341, -0.041886, 0.000442, -0.00671, 0.000123, -8.6e-05], "eir_fplr": [0.118081, 0.107477, 1.570838, -0.794051], "cap_ft": [-1.153535, 0.075066, -0.000622, 0.009777, -7.1e-05, -5.7e-05]}, {"key": "氣冷|B|<150 tons", "type": "氣冷", "path": "B", "tier": "<150 tons", "eir_ft": [2.054048, -0.042406, 0.00045, -0.009813, 0.00014, -9.3e-05], "eir_fplr": [0.036849, 0.100792, 1.614142, -0.748013], "cap_ft": [-1.325652, 0.07416, -0.000607, 0.013871, -8.8e-05, -6.9e-05]}, {"key": "氣冷|B|≥150 tons", "type": "氣冷", "path": "B", "tier": "≥150 tons", "eir_ft": [1.673814, -0.041178, 0.000429, -0.003424, 0.000109, -8.4e-05], "eir_fplr": [0.095711, 0.009903, 1.543396, -0.646737], "cap_ft": [-0.939345, 0.074488, -0.000615, 0.005127, -4.8e-05, -4.8e-05]}, {"key": "水冷容積式|A|<75 tons", "type": "水冷容積式", "path": "A", "tier": "<75 tons", "eir_ft": [2.001725, -0.044957, 0.000484, -0.008296, 0.000168, -0.000125], "eir_fplr": [0.24373, 0.165972, 0.586099, 0], "cap_ft": [-0.907598, 0.0733, -0.000653, 0.0037, -5.4e-05, 6e-06]}, {"key": "水冷容積式|A|≥75,<150 tons", "type": "水冷容積式", "path": "A", "tier": "≥75,<150 tons", "eir_ft": [1.679306, -0.04196, 0.000456, -0.002081, 0.000128, -0.000125], "eir_fplr": [0.208982, 0.224001, 0.561479, 0], "cap_ft": [-0.857791, 0.074596, -0.00067, 0.001523, -4.2e-05, 1.2e-05]}, {"key": "水冷容積式|A|≥150,<300 tons", "type": "水冷容積式", "path": "A", "tier": "≥150,<300 tons", "eir_ft": [1.136125, -0.034608, 0.000401, 0.008006, 5.8e-05, -0.000131], "eir_fplr": [0.246644, 0.184576, 0.566463, 0], "cap_ft": [-0.424942, 0.047087, -0.000458, 0.006232, -7e-05, 5.8e-05]}, {"key": "水冷容積式|A|≥300,<600 tons", "type": "水冷容積式", "path": "A", "tier": "≥300,<600 tons", "eir_ft": [1.161349, -0.040557, 0.000431, 0.013567, 3e-06, -0.000103], "eir_fplr": [0.244926, 0.21889, 0.532972, 0], "cap_ft": [0.012766, 0.033086, -0.00035, 0.004004, -6.1e-05, 8.3e-05]}, {"key": "水冷容積式|A|≥600 tons", "type": "水冷容積式", "path": "A", "tier": "≥600 tons", "eir_ft": [0.874461, -0.04139, 0.00043, 0.022262, -5.8e-05, -9.7e-05], "eir_fplr": [0.264371, 0.263302, 0.47169, 0], "cap_ft": [0.122304, 0.024081, -0.000293, 0.006302, -8.1e-05, 0.000116]}, {"key": "水冷容積式|B|<75 tons", "type": "水冷容積式", "path": "B", "tier": "<75 tons", "eir_ft": [2.018167, -0.045111, 0.000485, -0.008503, 0.000168, -0.000124], "eir_fplr": [0.1072, 0.182611, 0.705182, 0], "cap_ft": [-0.913752, 0.073361, -0.000654, 0.003787, -5.4e-05, 6e-06]}, {"key": "水冷容積式|B|≥75,<150 tons", "type": "水冷容積式", "path": "B", "tier": "≥75,<150 tons", "eir_ft": [1.849951, -0.043409, 0.000467, -0.005187, 0.000146, -0.000123], "eir_fplr": [0.183811, -0.044417, 0.85566, 0], "cap_ft": [-0.840342, 0.071938, -0.000641, 0.002703, -4.7e-05, 7e-06]}, {"key": "水冷容積式|B|≥150,<300 tons", "type": "水冷容積式", "path": "B", "tier": "≥150,<300 tons", "eir_ft": [1.020192, -0.030046, 0.000363, 0.008504, 5.3e-05, -0.000135], "eir_fplr": [0.090936, 0.207812, 0.696735, 0], "cap_ft": [-0.451749, 0.051393, -0.00049, 0.004351, -5.8e-05, 5e-05]}, {"key": "水冷容積式|B|≥300,<600 tons", "type": "水冷容積式", "path": "B", "tier": "≥300,<600 tons", "eir_ft": [1.189071, -0.038585, 0.000415, 0.011574, 1.7e-05, -0.000108], "eir_fplr": [0.103665, 0.148024, 0.744887, 0], "cap_ft": [-0.063852, 0.038321, -0.000388, 0.002935, -5.4e-05, 7.2e-05]}, {"key": "水冷容積式|B|≥600 tons", "type": "水冷容積式", "path": "B", "tier": "≥600 tons", "eir_ft": [0.916144, -0.041541, 0.000436, 0.020987, -4.7e-05, -0.0001], "eir_fplr": [0.061706, 0.261711, 0.677017, 0], "cap_ft": [0.13188, 0.023312, -0.000286, 0.006699, -8.4e-05, 0.000116]}, {"key": "水冷離心|A|<150 tons", "type": "水冷離心", "path": "A", "tier": "<150 tons", "eir_ft": [0.474969, -0.036087, 0.000223, 0.030749, -0.000178, 9.4e-05], "eir_fplr": [0.304206, 0.073866, 0.621457, 0], "cap_ft": [-0.454052, 0.056252, -0.000669, 0.000736, -9.9e-05, 0.000249]}, {"key": "水冷離心|A|≥150,<300 tons", "type": "水冷離心", "path": "A", "tier": "≥150,<300 tons", "eir_ft": [0.474969, -0.036087, 0.000223, 0.030749, -0.000178, 9.4e-05], "eir_fplr": [0.304206, 0.073866, 0.621457, 0], "cap_ft": [-0.454052, 0.056252, -0.000669, 0.000736, -9.9e-05, 0.000249]}, {"key": "水冷離心|A|≥300,<400 tons", "type": "水冷離心", "path": "A", "tier": "≥300,<400 tons", "eir_ft": [0.596868, -0.022768, 0.000131, 0.023536, -0.00013, 2.4e-05], "eir_fplr": [0.276961, 0.101749, 0.621383, 0], "cap_ft": [0.947009, 0.032913, -0.000354, -0.020151, 6.2e-05, 0.000148]}, {"key": "水冷離心|A|≥400,<600 tons", "type": "水冷離心", "path": "A", "tier": "≥400,<600 tons", "eir_ft": [0.551957, -0.036196, 0.0003, 0.028396, -0.000147, 2.9e-05], "eir_fplr": [0.290891, 0.059366, 0.649421, 0], "cap_ft": [-0.702242, 0.077132, -0.000785, -0.005637, -3.3e-05, 0.000145]}, {"key": "水冷離心|A|≥600 tons", "type": "水冷離心", "path": "A", "tier": "≥600 tons", "eir_ft": [0.551957, -0.036196, 0.0003, 0.028396, -0.000147, 2.9e-05], "eir_fplr": [0.290891, 0.059366, 0.649421, 0], "cap_ft": [-0.702242, 0.077132, -0.000785, -0.005637, -3.3e-05, 0.000145]}, {"key": "水冷離心|B|<150 tons", "type": "水冷離心", "path": "B", "tier": "<150 tons", "eir_ft": [0.860442, -0.036414, 0.000317, 0.022419, -0.000108, 1e-06], "eir_fplr": [0.072183, 0.10865, 0.818174, 0], "cap_ft": [-0.062772, 0.054642, -0.00055, -0.008072, 4e-06, 0.000101]}, {"key": "水冷離心|B|≥150,<300 tons", "type": "水冷離心", "path": "B", "tier": "≥150,<300 tons", "eir_ft": [0.582513, -0.033786, 0.000227, 0.027678, -0.000157, 6.7e-05], "eir_fplr": [0.064979, 0.151829, 0.779131, 0], "cap_ft": [0.015941, 0.049796, -0.000573, -0.007266, -4.1e-05, 0.000219]}, {"key": "水冷離心|B|≥300,<400 tons", "type": "水冷離心", "path": "B", "tier": "≥300,<400 tons", "eir_ft": [0.63461, -0.033472, 0.00026, 0.026148, -0.00013, 1.5e-05], "eir_fplr": [0.082812, 0.152816, 0.764822, 0], "cap_ft": [0.127596, 0.046709, -0.000538, -0.006247, -4.7e-05, 0.000195]}, {"key": "水冷離心|B|≥400,<600 tons", "type": "水冷離心", "path": "B", "tier": "≥400,<600 tons", "eir_ft": [0.593414, -0.028948, 0.000224, 0.024197, -0.000126, 2.7e-05], "eir_fplr": [0.058583, 0.205486, 0.736345, 0], "cap_ft": [-0.487422, 0.071558, -0.000737, -0.006964, -3.2e-05, 0.000158]}, {"key": "水冷離心|B|≥600 tons", "type": "水冷離心", "path": "B", "tier": "≥600 tons", "eir_ft": [0.593414, -0.028948, 0.000224, 0.024197, -0.000126, 2.7e-05], "eir_fplr": [0.058583, 0.205486, 0.736345, 0], "cap_ft": [-0.487422, 0.071558, -0.000737, -0.006964, -3.2e-05, 0.000158]}];
+// ===== 設定 Worker 網址 =====
+const WORKER_URL = 'https://cop-adjustment-iplvc-spf.wolf89516.workers.dev';
+// ============================
 
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
@@ -181,126 +140,122 @@ document.getElementById('cspf-type').addEventListener('change', e => {
   calcCSPF();
 });
 
-function updateWaterTiers() {
-  const type = document.getElementById('water-type').value;
-  const path = document.getElementById('water-path').value;
-  const tiers = [...new Set(COEFFS.filter(c => c.type === type && c.path === path).map(c => c.tier))];
-  document.getElementById('water-tier').innerHTML = tiers.map(t => `<option value="${t}">${t}</option>`).join('');
-}
-document.getElementById('water-type').addEventListener('change', () => { updateWaterTiers(); calcWater(); });
-document.getElementById('water-path').addEventListener('change', () => { updateWaterTiers(); calcWater(); });
-updateWaterTiers();
-
-function getCoeff(type, path, tier) {
-  return COEFFS.find(c => c.type === type && c.path === path && c.tier === tier);
+async function callWorker(params) {
+  const res = await fetch(WORKER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params)
+  });
+  return res.json();
 }
 
-function poly(c, x, y) {
-  if (y === undefined) return c[0] + c[1]*x + c[2]*x*x + (c[3]||0)*x*x*x;
-  return c[0] + c[1]*x + c[2]*x*x + c[3]*y + c[4]*y*y + c[5]*x*y;
-}
-
-function calcIPLV(prefix, type, temps) {
-  const mode = document.getElementById(prefix+'-mode').value;
-  const unitType = document.getElementById(prefix+'-unit').value;
-  const unload = document.getElementById(prefix+'-unload').value;
-  const path = document.getElementById(prefix+'-path').value;
-  const tier = document.getElementById(prefix+'-tier').value;
-  const plrMin = parseFloat(document.getElementById(prefix+'-plrmin').value) || 0.25;
-  const copFL = parseFloat(document.getElementById(prefix+'-cop').value) || 2.8;
-  const tchw = parseFloat(document.getElementById(prefix+'-tchw').value) || 44;
-  const cdc = parseFloat(document.getElementById(prefix+'-cdc').value) || 0.2;
-  const plrs = [1, 0.75, 0.5, 0.25];
-  const weights = [0.01, 0.42, 0.45, 0.12];
-  
-  let results = [];
+async function calcAir() {
+  const mode = document.getElementById('air-mode').value;
+  const params = {
+    action: 'iplv',
+    type: '氣冷',
+    unitType: document.getElementById('air-unit').value,
+    unload: document.getElementById('air-unload').value,
+    path: document.getElementById('air-path').value,
+    tier: document.getElementById('air-tier').value,
+    plrMin: parseFloat(document.getElementById('air-plrmin').value) || 0.25,
+    copFL: parseFloat(document.getElementById('air-cop').value) || 2.8,
+    tchw: parseFloat(document.getElementById('air-tchw').value) || 44,
+    cdc: parseFloat(document.getElementById('air-cdc').value) || 0.2,
+    temps: [95, 80, 65, 55]
+  };
   if (mode === 'measured') {
-    const cops = ['100','75','50','25'].map(p => parseFloat(document.getElementById(prefix+'-m'+p).value));
-    if (cops.some(c => isNaN(c))) {
-      document.getElementById(prefix+'-result').innerHTML = '<div class="result-box"><h3>請填入四點實測 COP</h3></div>';
+    params.measured = ['100','75','50','25'].map(p => parseFloat(document.getElementById('air-m'+p).value));
+    if (params.measured.some(isNaN)) {
+      document.getElementById('air-result').innerHTML = '<div class="result-box"><h3>請填入四點實測 COP</h3></div>';
       return;
     }
-    results = cops.map((cop, i) => ({ plr: plrs[i], temp: temps[i], cop }));
-  } else {
-    const coeff = getCoeff(type, path, tier);
-    if (!coeff) { document.getElementById(prefix+'-result').innerHTML = '<div class="result-box"><h3>找不到係數</h3></div>'; return; }
-    const capFTFull = poly(coeff.cap_ft, tchw, temps[0]);
-    const eirFTFull = poly(coeff.eir_ft, tchw, temps[0]);
-    const eirFPLRFull = poly(coeff.eir_fplr, 1);
-    results = plrs.map((plr, i) => {
-      const temp = temps[i];
-      const capFT = poly(coeff.cap_ft, tchw, temp);
-      const eirFT = poly(coeff.eir_ft, tchw, temp);
-      const actualPLR = plr * capFTFull / capFT;
-      const plrForEIR = unload === 'AHRI' ? Math.max(actualPLR, plrMin) : actualPLR;
-      const eirFPLR = poly(coeff.eir_fplr, plrForEIR);
-      let cop;
-      if (unitType === 'fixed') {
-        cop = copFL / (eirFT / eirFTFull) * (1 - cdc * (1 - plr));
-      } else {
-        cop = copFL * plr / ((capFT / capFTFull) * (eirFT / eirFTFull) * (eirFPLR / eirFPLRFull));
-        if (unload === 'AHRI' && actualPLR < plrMin) {
-          const lf = Math.min(1, actualPLR / plrMin);
-          cop /= (1.13 - 0.13 * lf);
-        }
-      }
-      return { plr, temp, actualPLR, cop };
-    });
   }
-  const iplv = results.reduce((s, r, i) => s + weights[i] * r.cop, 0);
-  let html = `<div class="result-box"><h3>計算結果</h3><div class="result-grid">
-    <div class="result-item"><div class="label">修正後 IPLV</div><div class="value">${iplv.toFixed(3)}</div></div>
-    <div class="result-item"><div class="label">滿載 COP</div><div class="value">${copFL.toFixed(2)}</div></div>
-  </div></div>`;
-  if (mode === 'curve') {
-    html += `<table><thead><tr><th>負載點</th><th>溫度</th><th>實際 PLR</th><th>COP</th></tr></thead><tbody>`;
-    results.forEach((r, i) => { html += `<tr><td>${['100%','75%','50%','25%'][i]}</td><td>${r.temp}°F</td><td>${r.actualPLR?.toFixed(3)||'-'}</td><td>${r.cop.toFixed(3)}</td></tr>`; });
-    html += `</tbody></table>`;
+  try {
+    const data = await callWorker(params);
+    if (data.error) { document.getElementById('air-result').innerHTML = `<div class="result-box"><h3>${data.error}</h3></div>`; return; }
+    let html = `<div class="result-box"><h3>計算結果</h3><div class="result-grid">
+      <div class="result-item"><div class="label">修正後 IPLV</div><div class="value">${data.iplv.toFixed(3)}</div></div>
+      <div class="result-item"><div class="label">滿載 COP</div><div class="value">${data.copFL.toFixed(2)}</div></div>
+    </div></div>`;
+    if (mode === 'curve' && data.results) {
+      html += `<table><thead><tr><th>負載點</th><th>溫度</th><th>實際 PLR</th><th>COP</th></tr></thead><tbody>`;
+      data.results.forEach((r, i) => { html += `<tr><td>${['100%','75%','50%','25%'][i]}</td><td>${r.temp}°F</td><td>${r.actualPLR||'-'}</td><td>${r.cop.toFixed(3)}</td></tr>`; });
+      html += `</tbody></table>`;
+    }
+    document.getElementById('air-result').innerHTML = html;
+  } catch (e) {
+    document.getElementById('air-result').innerHTML = '<div class="result-box"><h3>連線錯誤，請確認 Worker 網址</h3></div>';
   }
-  document.getElementById(prefix+'-result').innerHTML = html;
 }
 
-function calcAir() { calcIPLV('air', '氣冷', [95, 80, 65, 55]); }
-function calcWater() { calcIPLV('water', document.getElementById('water-type').value, [85, 75, 65, 65]); }
-
-function calcCSPF() {
-  const type = document.getElementById('cspf-type').value;
-  const cd = parseFloat(document.getElementById('cspf-cd').value) || 0.25;
-  const cap35 = parseFloat(document.getElementById('cspf-cap').value) || 50000;
-  const pow35 = parseFloat(document.getElementById('cspf-power').value) || 12500;
-  const hcap35 = parseFloat(document.getElementById('cspf-hcap').value);
-  const hpow35 = parseFloat(document.getElementById('cspf-hpow').value);
-  if (type === 'variable' && (isNaN(hcap35) || isNaN(hpow35))) {
-    document.getElementById('cspf-result').innerHTML = '<div class="result-box"><h3>請填入半載數據</h3></div>';
-    return;
-  }
-  const bins = [{t:24,n:228},{t:25,n:290},{t:26,n:332},{t:27,n:343},{t:28,n:346},{t:29,n:311},{t:30,n:245},{t:31,n:196},{t:32,n:123},{t:33,n:49},{t:34,n:16},{t:35,n:5},{t:36,n:1},{t:37,n:1}];
-  const cap29 = cap35 * 1.077, pow29 = pow35 * 0.914;
-  let totalLoad = 0, totalPower = 0;
-  bins.forEach(b => {
-    const cap = cap35 + (cap29 - cap35) / (29 - 35) * (b.t - 35);
-    const pow = pow35 + (pow29 - pow35) / (29 - 35) * (b.t - 35);
-    const load = cap35 * (b.t - 23) / 10;
-    let power;
-    if (type === 'fixed') {
-      const x = load / cap;
-      const fpl = x < 1 ? 1 - cd * (1 - x) : 1;
-      power = x >= 1 ? pow : load / ((cap / pow) * fpl);
-    } else {
-      const hcap = hcap35 + (hcap35 * 1.077 - hcap35) / (29 - 35) * (b.t - 35);
-      const hpow = hpow35 + (hpow35 * 0.914 - hpow35) / (29 - 35) * (b.t - 35);
-      const x = load / hcap;
-      const fpl = x < 1 ? 1 - cd * (1 - x) : 1;
-      power = load >= cap ? pow : load / ((hcap / hpow) * fpl);
+async function calcWater() {
+  const mode = document.getElementById('water-mode').value;
+  const params = {
+    action: 'iplv',
+    type: document.getElementById('water-type').value,
+    unitType: document.getElementById('water-unit').value,
+    unload: document.getElementById('water-unload').value,
+    path: document.getElementById('water-path').value,
+    tier: document.getElementById('water-tier').value,
+    plrMin: parseFloat(document.getElementById('water-plrmin').value) || 0.25,
+    copFL: parseFloat(document.getElementById('water-cop').value) || 2.6,
+    tchw: parseFloat(document.getElementById('water-tchw').value) || 44,
+    cdc: parseFloat(document.getElementById('water-cdc').value) || 0.2,
+    temps: [85, 75, 65, 65]
+  };
+  if (mode === 'measured') {
+    params.measured = ['100','75','50','25'].map(p => parseFloat(document.getElementById('water-m'+p).value));
+    if (params.measured.some(isNaN)) {
+      document.getElementById('water-result').innerHTML = '<div class="result-box"><h3>請填入四點實測 COP</h3></div>';
+      return;
     }
-    totalLoad += load * b.n;
-    totalPower += power * b.n;
-  });
-  const cspf = totalLoad / totalPower;
-  document.getElementById('cspf-result').innerHTML = `<div class="result-box"><h3>計算結果</h3><div class="result-grid">
-    <div class="result-item"><div class="label">CSPF</div><div class="value">${cspf.toFixed(3)}</div></div>
-    <div class="result-item"><div class="label">額定 COP</div><div class="value">${(cap35/pow35).toFixed(2)}</div></div>
-  </div></div>`;
+  }
+  try {
+    const data = await callWorker(params);
+    if (data.error) { document.getElementById('water-result').innerHTML = `<div class="result-box"><h3>${data.error}</h3></div>`; return; }
+    let html = `<div class="result-box"><h3>計算結果</h3><div class="result-grid">
+      <div class="result-item"><div class="label">修正後 IPLV</div><div class="value">${data.iplv.toFixed(3)}</div></div>
+      <div class="result-item"><div class="label">滿載 COP</div><div class="value">${data.copFL.toFixed(2)}</div></div>
+    </div></div>`;
+    if (mode === 'curve' && data.results) {
+      html += `<table><thead><tr><th>負載點</th><th>溫度</th><th>實際 PLR</th><th>COP</th></tr></thead><tbody>`;
+      data.results.forEach((r, i) => { html += `<tr><td>${['100%','75%','50%','25%'][i]}</td><td>${r.temp}°F</td><td>${r.actualPLR||'-'}</td><td>${r.cop.toFixed(3)}</td></tr>`; });
+      html += `</tbody></table>`;
+    }
+    document.getElementById('water-result').innerHTML = html;
+  } catch (e) {
+    document.getElementById('water-result').innerHTML = '<div class="result-box"><h3>連線錯誤，請確認 Worker 網址</h3></div>';
+  }
+}
+
+async function calcCSPF() {
+  const type = document.getElementById('cspf-type').value;
+  const params = {
+    action: 'cspf',
+    type,
+    cd: parseFloat(document.getElementById('cspf-cd').value) || 0.25,
+    cap35: parseFloat(document.getElementById('cspf-cap').value) || 50000,
+    pow35: parseFloat(document.getElementById('cspf-power').value) || 12500
+  };
+  if (type === 'variable') {
+    params.hcap35 = parseFloat(document.getElementById('cspf-hcap').value);
+    params.hpow35 = parseFloat(document.getElementById('cspf-hpow').value);
+    if (isNaN(params.hcap35) || isNaN(params.hpow35)) {
+      document.getElementById('cspf-result').innerHTML = '<div class="result-box"><h3>請填入半載數據</h3></div>';
+      return;
+    }
+  }
+  try {
+    const data = await callWorker(params);
+    if (data.error) { document.getElementById('cspf-result').innerHTML = `<div class="result-box"><h3>${data.error}</h3></div>`; return; }
+    document.getElementById('cspf-result').innerHTML = `<div class="result-box"><h3>計算結果</h3><div class="result-grid">
+      <div class="result-item"><div class="label">CSPF</div><div class="value">${data.cspf.toFixed(3)}</div></div>
+      <div class="result-item"><div class="label">額定 COP</div><div class="value">${data.ratedCOP.toFixed(2)}</div></div>
+    </div></div>`;
+  } catch (e) {
+    document.getElementById('cspf-result').innerHTML = '<div class="result-box"><h3>連線錯誤，請確認 Worker 網址</h3></div>';
+  }
 }
 
 document.querySelectorAll('input, select').forEach(el => {
@@ -316,7 +271,7 @@ document.querySelectorAll('input, select').forEach(el => {
   });
 });
 
-calcAir(); calcWater(); calcCSPF();
+// 初始不自動計算，等使用者操作
 </script>
 </body>
 </html>
