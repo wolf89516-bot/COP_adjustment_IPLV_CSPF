@@ -40,13 +40,11 @@ td:first-child, th:first-child { text-align: left; }
 <div class="container">
   <h1>冰水主機 / 冷風空調 效率計算工具</h1>
   <p class="subtitle">依據 ASHRAE 90.1-2022、AHRI 550/590、CNS 15712-1</p>
-  
   <div class="tabs">
     <div class="tab active" data-panel="air">氣冷冰水 IPLV</div>
     <div class="tab" data-panel="water">水冷冰水 IPLV</div>
     <div class="tab" data-panel="cspf">CSPF（冷風）</div>
   </div>
-
   <div id="air" class="panel active">
     <div class="form-grid">
       <div class="form-group"><label>模式</label><select id="air-mode"><option value="curve">曲線推估</option><option value="measured">實測四點</option></select></div>
@@ -67,7 +65,6 @@ td:first-child, th:first-child { text-align: left; }
     </div></div>
     <div id="air-result"></div>
   </div>
-
   <div id="water" class="panel">
     <div class="form-grid">
       <div class="form-group"><label>模式</label><select id="water-mode"><option value="curve">曲線推估</option><option value="measured">實測四點</option></select></div>
@@ -95,7 +92,6 @@ td:first-child, th:first-child { text-align: left; }
     </div></div>
     <div id="water-result"></div>
   </div>
-
   <div id="cspf" class="panel">
     <div class="form-grid">
       <div class="form-group"><label>機型</label><select id="cspf-type"><option value="fixed">定頻</option><option value="variable">變頻</option></select></div>
@@ -107,24 +103,21 @@ td:first-child, th:first-child { text-align: left; }
     </div>
     <div id="cspf-result"></div>
   </div>
-
   <div class="notes"><strong>說明：</strong>依據 ASHRAE 90.1-2022 PRM、AHRI 550/590、AHRI 340/360、CNS 15712-1。</div>
 </div>
-
 <script>
-// ===== 設定 Worker 網址 =====
 const WORKER_URL = 'https://cop-adjustment-iplvc-spf.wolf89516.workers.dev';
-// ============================
-
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     tab.classList.add('active');
+    if (tab.dataset.panel === 'air') calcAir();
+    else if (tab.dataset.panel === 'water') calcWater();
+    else if (tab.dataset.panel === 'cspf') calcCSPF();
     document.getElementById(tab.dataset.panel).classList.add('active');
   });
 });
-
 document.getElementById('air-mode').addEventListener('change', e => {
   document.getElementById('air-measured').style.display = e.target.value === 'measured' ? 'block' : 'none';
   calcAir();
@@ -139,7 +132,6 @@ document.getElementById('cspf-type').addEventListener('change', e => {
   document.getElementById('cspf-hpow-g').style.display = show;
   calcCSPF();
 });
-
 async function callWorker(params) {
   const res = await fetch(WORKER_URL, {
     method: 'POST',
@@ -148,7 +140,6 @@ async function callWorker(params) {
   });
   return res.json();
 }
-
 async function calcAir() {
   const mode = document.getElementById('air-mode').value;
   const params = {
@@ -188,7 +179,6 @@ async function calcAir() {
     document.getElementById('air-result').innerHTML = '<div class="result-box"><h3>連線錯誤，請確認 Worker 網址</h3></div>';
   }
 }
-
 async function calcWater() {
   const mode = document.getElementById('water-mode').value;
   const params = {
@@ -228,7 +218,6 @@ async function calcWater() {
     document.getElementById('water-result').innerHTML = '<div class="result-box"><h3>連線錯誤，請確認 Worker 網址</h3></div>';
   }
 }
-
 async function calcCSPF() {
   const type = document.getElementById('cspf-type').value;
   const params = {
@@ -257,7 +246,6 @@ async function calcCSPF() {
     document.getElementById('cspf-result').innerHTML = '<div class="result-box"><h3>連線錯誤，請確認 Worker 網址</h3></div>';
   }
 }
-
 document.querySelectorAll('input, select').forEach(el => {
   el.addEventListener('input', () => {
     if (el.id.startsWith('air-')) calcAir();
@@ -270,8 +258,7 @@ document.querySelectorAll('input, select').forEach(el => {
     else if (el.id.startsWith('cspf-')) calcCSPF();
   });
 });
-
-// 初始不自動計算，等使用者操作
+calcAir();
 </script>
 </body>
 </html>
